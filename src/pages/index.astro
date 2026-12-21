@@ -1,309 +1,301 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+const blogPosts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+const leadPost = blogPosts[0];
+const recentBlogPosts = blogPosts.slice(1, 5);
 
-const latestPost = posts[0];
-const otherPosts = posts.slice(1);
+const sectionConfigs = [
+	{ key: 'iliskiler', label: 'İlişkiler', href: '/iliskiler', color: '#be185d', bg: '#fce7f3' },
+	{ key: 'gezi', label: 'Gezi', href: '/gezi', color: '#0369a1', bg: '#e0f2fe' },
+	{ key: 'kulturel-miras', label: 'Kültürel Miras', href: '/kulturel-miras', color: '#b45309', bg: '#fef3c7' },
+	{ key: 'rehber', label: 'Yararlı Bilgiler', href: '/rehber', color: '#047857', bg: '#d1fae5' },
+	{ key: 'okuryazarlik', label: 'Okuryazarlık', href: '/okuryazarlik', color: '#4338ca', bg: '#e0e7ff' },
+] as const;
 
-function getImageUrl(image) {
-	if (!image) return '';
-	return typeof image === 'object' && image.src ? image.src : image;
-}
+const featuredFromSections = await Promise.all(
+	sectionConfigs.map(async (sec) => {
+		const items = (await getCollection(sec.key)).sort(
+			(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+		);
+		return items.length > 0 ? { ...sec, post: items[0] } : null;
+	}),
+);
+const activeHighlights = featuredFromSections.filter((item): item is NonNullable<typeof item> => item !== null);
 ---
 
 <!doctype html>
 <html lang="tr">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				width: 1120px;
+				max-width: calc(100% - 2rem);
+				margin: 0 auto;
+				padding: 2rem 0 4rem;
+			}
+			.lead-card {
+				display: grid;
+				grid-template-columns: 1.15fr 0.85fr;
+				background: #fff;
+				border: 1px solid #e5e7eb;
+				border-radius: 16px;
+				overflow: hidden;
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+				margin-bottom: 3rem;
+				text-decoration: none;
+				color: inherit;
+				transition: transform 0.2s ease, box-shadow 0.2s ease;
+			}
+			.lead-card:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 14px 36px rgba(0, 0, 0, 0.07);
+			}
+			.lead-image-box {
+				position: relative;
+				min-height: 340px;
+				overflow: hidden;
+				background: #f3f4f6;
+			}
+			.lead-image-box img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+			}
+			.lead-content {
+				padding: 2.25rem;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+			}
+			.lead-meta {
+				display: flex;
+				align-items: center;
+				gap: 0.75rem;
+				margin-bottom: 0.9rem;
+				font-size: 0.85rem;
+				color: #6b7280;
+			}
+			.badge-dark {
+				background: #111827;
+				color: #fff;
+				padding: 0.22rem 0.6rem;
+				border-radius: 4px;
+				font-weight: 700;
+				font-size: 0.72rem;
+				letter-spacing: 0.05em;
+				text-transform: uppercase;
+			}
+			.lead-title {
+				margin: 0 0 0.85rem;
+				font-size: 1.95rem;
+				line-height: 1.2;
+				color: #111827;
+			}
+			.lead-description {
+				margin: 0 0 1.4rem;
+				color: #4b5563;
+				line-height: 1.6;
+				font-size: 0.98rem;
+			}
+			.read-more {
+				font-weight: 600;
+				color: #111827;
+				font-size: 0.95rem;
+			}
+			.section-header {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				border-bottom: 1px solid #e5e7eb;
+				padding-bottom: 0.65rem;
+				margin: 0 0 1.5rem;
+			}
+			.section-header h2 {
+				margin: 0;
+				font-size: 1.35rem;
+				color: #111827;
+			}
+			.section-header a {
+				text-decoration: none;
+				font-size: 0.9rem;
+				font-weight: 600;
+				color: #374151;
+			}
+			.section-header a:hover {
+				color: #2563eb;
+			}
+			.showcase-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 1.35rem;
+				margin-bottom: 3.25rem;
+			}
+			.posts-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 1.75rem;
+			}
+			.card {
+				display: flex;
+				flex-direction: column;
+				background: #fff;
+				border: 1px solid #e5e7eb;
+				border-radius: 14px;
+				overflow: hidden;
+				text-decoration: none;
+				color: inherit;
+				transition: transform 0.18s ease, box-shadow 0.18s ease;
+			}
+			.card:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+			}
+			.card-img-wrap {
+				height: 190px;
+				overflow: hidden;
+				background: #f3f4f6;
+			}
+			.card-img-wrap img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+			}
+			.card-body {
+				padding: 1.15rem 1.2rem;
+				display: flex;
+				flex-direction: column;
+				flex: 1;
+			}
+			.cat-pill {
+				display: inline-block;
+				align-self: flex-start;
+				padding: 0.18rem 0.55rem;
+				border-radius: 999px;
+				font-size: 0.72rem;
+				font-weight: 700;
+				margin-bottom: 0.6rem;
+			}
+			.card-title {
+				margin: 0 0 0.45rem;
+				font-size: 1.1rem;
+				line-height: 1.35;
+				color: #111827;
+			}
+			.card-date {
+				margin: auto 0 0;
+				padding-top: 0.6rem;
+				font-size: 0.82rem;
+				color: #6b7280;
+			}
+			@media (max-width: 900px) {
+				.lead-card {
+					grid-template-columns: 1fr;
+				}
+				.lead-image-box {
+					min-height: 230px;
+				}
+				.lead-content {
+					padding: 1.35rem;
+				}
+				.lead-title {
+					font-size: 1.45rem;
+				}
+				.showcase-grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+			@media (max-width: 640px) {
+				.showcase-grid,
+				.posts-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			{latestPost && (
-				<section class="lead-article">
-					<div class="lead-wrapper">
-						<div class="lead-image-box">
-							<a href={`/blog/${latestPost.id}/`}>
-								<img 
-									src={getImageUrl(latestPost.data.heroImage)} 
-									alt={latestPost.data.title} 
-								/>
-							</a>
+			{leadPost && (
+				<a href={`/blog/${leadPost.id}/`} class="lead-card">
+					<div class="lead-image-box">
+						{leadPost.data.heroImage && (
+							<Image width={960} height={540} src={leadPost.data.heroImage} alt={leadPost.data.title} />
+						)}
+					</div>
+					<div class="lead-content">
+						<div class="lead-meta">
+							<span class="badge-dark">Son Yazı</span>
+							<FormattedDate date={leadPost.data.pubDate} />
 						</div>
-						<div class="lead-content">
-							<div class="lead-tag">
-								<span>Son Yazı</span>
-								<FormattedDate date={latestPost.data.pubDate} />
-							</div>
-							<h1 class="lead-title">
-								<a href={`/blog/${latestPost.id}/`}>
-									{latestPost.data.title}
-								</a>
-							</h1>
-							<p class="lead-description">
-								{latestPost.data.description}
-							</p>
-							<a href={`/blog/${latestPost.id}/`} class="read-btn">
-								Yazıyı Oku <span>&rarr;</span>
+						<h1 class="lead-title">{leadPost.data.title}</h1>
+						<p class="lead-description">{leadPost.data.description}</p>
+						<span class="read-more">Yazıyı Oku →</span>
+					</div>
+				</a>
+			)}
+
+			{activeHighlights.length > 0 && (
+				<section>
+					<div class="section-header">
+						<h2>Güncel Bölümlerden Seçmeler</h2>
+					</div>
+					<div class="showcase-grid">
+						{activeHighlights.map((item) => (
+							<a href={`${item.href}/${item.post.id}/`} class="card">
+								<div class="card-img-wrap">
+									{item.post.data.heroImage && (
+										<Image width={640} height={360} src={item.post.data.heroImage} alt={item.post.data.title} />
+									)}
+								</div>
+								<div class="card-body">
+									<span class="cat-pill" style={`color:${item.color};background:${item.bg};`}>
+										{item.label}
+									</span>
+									<h3 class="card-title">{item.post.data.title}</h3>
+									<p class="card-date"><FormattedDate date={item.post.data.pubDate} /></p>
+								</div>
 							</a>
-						</div>
+						))}
 					</div>
 				</section>
 			)}
 
-			<section class="posts-section">
-				<div class="section-header">
-					<h2>Önceki Köşe Yazıları</h2>
-					<a href="/blog" class="all-archive-link">Tüm Arşiv &rarr;</a>
-				</div>
-				<ul class="posts-grid">
-					{
-						otherPosts.map((post) => (
-							<li class="post-card">
-								<a href={`/blog/${post.id}/`} class="card-link">
-									<div class="card-img-wrap">
-										<img 
-											src={getImageUrl(post.data.heroImage)} 
-											alt={post.data.title} 
-										/>
-									</div>
-									<div class="card-body">
-										<div class="card-date">
-											<FormattedDate date={post.data.pubDate} />
-										</div>
-										<h3 class="card-title">{post.data.title}</h3>
-										<p class="card-desc">{post.data.description}</p>
-									</div>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
+			{recentBlogPosts.length > 0 && (
+				<section>
+					<div class="section-header">
+						<h2>Önceki Köşe Yazıları</h2>
+						<a href="/blog">Tüm Arşiv →</a>
+					</div>
+					<div class="posts-grid">
+						{recentBlogPosts.map((post) => (
+							<a href={`/blog/${post.id}/`} class="card">
+								<div class="card-img-wrap" style="height: 220px;">
+									{post.data.heroImage && (
+										<Image width={720} height={400} src={post.data.heroImage} alt={post.data.title} />
+									)}
+								</div>
+								<div class="card-body">
+									<h3 class="card-title">{post.data.title}</h3>
+									<p class="card-date"><FormattedDate date={post.data.pubDate} /></p>
+								</div>
+							</a>
+						))}
+					</div>
+				</section>
+			)}
 		</main>
 		<Footer />
 	</body>
 </html>
-
-<style>
-	main {
-		max-width: 1040px;
-		width: 100%;
-		margin: 0 auto;
-		padding: 2.5rem 1.25rem 4rem 1.25rem;
-		box-sizing: border-box;
-	}
-
-	.lead-article {
-		background: #ffffff;
-		border-radius: 12px;
-		border: 1px solid #eaeaea;
-		overflow: hidden;
-		margin-bottom: 3.5rem;
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-		width: 100%;
-		box-sizing: border-box;
-	}
-	.lead-wrapper {
-		display: grid;
-		grid-template-columns: 1.15fr 1fr;
-		align-items: center;
-		width: 100%;
-	}
-	.lead-image-box {
-		width: 100%;
-		height: 100%;
-		min-height: 350px;
-		background: #f4f4f4;
-	}
-	.lead-image-box a {
-		display: block;
-		width: 100%;
-		height: 100%;
-	}
-	.lead-image-box img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		display: block;
-	}
-	.lead-content {
-		padding: 2.5rem 2.2rem;
-		box-sizing: border-box;
-	}
-	.lead-tag {
-		display: flex;
-		align-items: center;
-		gap: 0.8rem;
-		font-size: 0.85rem;
-		color: #71717a;
-		margin-bottom: 0.9rem;
-		font-weight: 500;
-	}
-	.lead-tag span {
-		background: #18181b;
-		color: #ffffff;
-		padding: 0.2rem 0.55rem;
-		border-radius: 4px;
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.03em;
-		text-transform: uppercase;
-	}
-	.lead-title {
-		font-size: 1.85rem;
-		line-height: 1.3;
-		margin: 0 0 1rem 0;
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		word-break: break-word;
-	}
-	.lead-title a {
-		color: #09090b;
-		text-decoration: none;
-	}
-	.lead-description {
-		font-size: 1rem;
-		line-height: 1.6;
-		color: #52525b;
-		margin-bottom: 1.6rem;
-	}
-	.read-btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		font-weight: 600;
-		font-size: 0.95rem;
-		color: #09090b;
-		text-decoration: none;
-		border-bottom: 2px solid #09090b;
-		padding-bottom: 2px;
-	}
-
-	.posts-section {
-		margin-top: 1rem;
-		width: 100%;
-	}
-	.section-header {
-		display: flex;
-		justify-content: space-between;
-		align-items: flex-end;
-		margin-bottom: 1.75rem;
-		border-bottom: 1px solid #e4e4e7;
-		padding-bottom: 0.6rem;
-	}
-	.section-header h2 {
-		font-size: 1.35rem;
-		font-weight: 700;
-		color: #09090b;
-		margin: 0;
-	}
-	.all-archive-link {
-		font-size: 0.9rem;
-		font-weight: 600;
-		color: #71717a;
-		text-decoration: none;
-	}
-	.posts-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 2rem;
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		width: 100%;
-	}
-	.post-card {
-		background: #ffffff;
-		border: 1px solid #f4f4f5;
-		border-radius: 8px;
-		overflow: hidden;
-		width: 100%;
-		box-sizing: border-box;
-	}
-	.card-link {
-		text-decoration: none;
-		color: inherit;
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-	}
-	.card-img-wrap {
-		width: 100%;
-		height: 220px;
-		background: #f4f4f5;
-		overflow: hidden;
-	}
-	.card-img-wrap img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.card-body {
-		padding: 1.25rem 1.1rem;
-		display: flex;
-		flex-direction: column;
-		flex-grow: 1;
-	}
-	.card-date {
-		font-size: 0.82rem;
-		color: #71717a;
-		margin-bottom: 0.4rem;
-	}
-	.card-title {
-		font-size: 1.15rem;
-		font-weight: 700;
-		line-height: 1.4;
-		margin: 0 0 0.5rem 0;
-		color: #09090b;
-	}
-	.card-desc {
-		font-size: 0.9rem;
-		line-height: 1.5;
-		color: #52525b;
-		margin: 0;
-	}
-
-	@media (max-width: 768px) {
-		main {
-			padding: 1rem 0.75rem 3rem 0.75rem;
-		}
-		.lead-article {
-			margin-bottom: 2rem;
-			border-radius: 8px;
-		}
-		.lead-wrapper {
-			grid-template-columns: 1fr;
-		}
-		.lead-image-box {
-			height: 210px;
-			min-height: auto;
-		}
-		.lead-content {
-			padding: 1.25rem 1rem;
-		}
-		.lead-title {
-			font-size: 1.35rem;
-			line-height: 1.35;
-		}
-		.lead-description {
-			font-size: 0.92rem;
-			margin-bottom: 1.2rem;
-		}
-		.posts-grid {
-			grid-template-columns: 1fr;
-			gap: 1.5rem;
-		}
-		.card-img-wrap {
-			height: 190px;
-		}
-	}
-</style>
