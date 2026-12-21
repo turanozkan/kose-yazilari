@@ -1,5 +1,5 @@
 ---
-title: 'Vizesiz Gidilebilen Ülkeler, Kimlikle Giriş, E-Vize ve Kapıda Vize Rehberi'
+title: 'Vizesiz Ülkeler, Kimlikle Giriş, E‑Vize ve Kapıda Vize Rehberi'
 description: 'Türkiye Cumhuriyeti Dışişleri Bakanlığı verileri ışığında bordo pasaport sahipleri için kıtalara göre vizesiz ülkeler, yeni tip kimlikle girilebilen ülkeler, kapıda vize ve e-vize uygulaması.'
 pubDate: 'Dec 21 2026'
 heroImage: '../../assets/vizesiz-ulkeler-kapak.jpg'
