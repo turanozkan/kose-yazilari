@@ -35,10 +35,16 @@ const okuryazarlik = defineCollection({
 	schema: postSchema,
 });
 
+const iliskiler = defineCollection({
+	loader: glob({ base: './src/content/iliskiler', pattern: '**/*.{md,mdx}' }),
+	schema: postSchema,
+});
+
 export const collections = {
 	blog,
 	gezi,
 	'kulturel-miras': kulturelMiras,
 	rehber,
 	okuryazarlik,
+	iliskiler,
 };
