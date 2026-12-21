@@ -14,10 +14,14 @@ import profileImg from '../assets/profil-header.jpg';
 		<div class="internal-links">
 			<HeaderLink href="/">Ana Sayfa</HeaderLink>
 			<HeaderLink href="/blog">Köşe Yazıları</HeaderLink>
+			<HeaderLink href="/gezi">Gezi</HeaderLink>
+			<HeaderLink href="/kulturel-miras">Kültürel Miras</HeaderLink>
+			<HeaderLink href="/rehber">Yararlı Bilgiler</HeaderLink>
+			<HeaderLink href="/okuryazarlik">Okuryazarlık</HeaderLink>
 			<HeaderLink href="/about">Hakkımda</HeaderLink>
 		</div>
 		<div class="social-links">
-		<a href="mailto:iletisim@turanozkan.tr" title="E-posta Gönder (iletisim@turanozkan.tr)">
+			<a href="mailto:iletisim@turanozkan.tr" title="E-posta Gönder (iletisim@turanozkan.tr)">
 				<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor">
 					<path d="M1.5 4.5A2.5 2.5 0 0 1 4 2h16a2.5 2.5 0 0 1 2.5 2.5v15a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 19.5v-15zm3.023.5a1 1 0 0 0-.523.89v.33l8 5 8-5v-.33a1 1 0 0 0-.523-.89H4.523zm16.977 3.518-7.47 4.67a1 1 0 0 1-1.06 0L4.5 8.518V19.5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8.518z"></path>
 				</svg>
@@ -67,14 +71,15 @@ import profileImg from '../assets/profil-header.jpg';
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		max-width: 1040px;
+		max-width: 1200px;
 		margin: 0 auto;
 		width: 100%;
+		gap: 0.75rem;
 	}
 	.brand-link {
 		display: flex;
 		align-items: center;
-		gap: 0.65rem;
+		gap: 0.6rem;
 		text-decoration: none;
 		color: #111;
 		white-space: nowrap;
@@ -90,22 +95,25 @@ import profileImg from '../assets/profil-header.jpg';
 	}
 	h2 {
 		margin: 0;
-		font-size: 1.15rem;
+		font-size: 1.1rem;
 		font-weight: 700;
 		letter-spacing: -0.01em;
 	}
 	.internal-links {
 		display: flex;
-		gap: 0.5rem;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25rem;
 		align-items: center;
 	}
 	nav a {
-		padding: 0.5rem 0.65rem;
+		padding: 0.45rem 0.5rem;
 		color: #555;
 		border-bottom: 2.5px solid transparent;
 		text-decoration: none;
-		font-size: 0.95rem;
+		font-size: 0.9rem;
 		font-weight: 500;
+		white-space: nowrap;
 		transition: color 0.15s ease;
 	}
 	nav a:hover {
@@ -120,13 +128,13 @@ import profileImg from '../assets/profil-header.jpg';
 	.social-links {
 		display: flex;
 		align-items: center;
-		gap: 0.65rem;
+		gap: 0.55rem;
 	}
 	.social-links a {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		padding: 0.3rem;
+		padding: 0.25rem;
 		color: #666;
 		border-bottom: none;
 		transition: color 0.2s ease, transform 0.15s ease;
@@ -136,11 +144,11 @@ import profileImg from '../assets/profil-header.jpg';
 		transform: translateY(-1px);
 	}
 	.sonsoz-badge {
-		font-size: 0.78rem;
+		font-size: 0.75rem;
 		font-weight: 600;
 		background: #f4f4f5;
 		color: #27272a !important;
-		padding: 0.2rem 0.55rem !important;
+		padding: 0.2rem 0.5rem !important;
 		border-radius: 4px;
 		border: 1px solid #e4e4e7;
 		text-transform: uppercase;
@@ -152,40 +160,27 @@ import profileImg from '../assets/profil-header.jpg';
 		border-color: #18181b;
 	}
 
-	/* Mobil Düzenleme */
-	@media (max-width: 768px) {
-		header {
-			padding: 0.6rem 0.75rem 0.5rem 0.75rem;
-		}
+	@media (max-width: 1024px) {
 		nav {
 			flex-direction: column;
 			align-items: center;
-			gap: 0.4rem;
-		}
-		.brand-link h2 {
-			font-size: 1.2rem;
+			gap: 0.45rem;
 		}
 		.internal-links {
 			width: 100%;
-			justify-content: center;
-			gap: 1rem;
+			gap: 0.35rem 0.65rem;
 		}
 		nav a {
-			padding: 0.3rem 0.2rem;
-			font-size: 0.92rem;
+			padding: 0.25rem 0.25rem;
+			font-size: 0.88rem;
 		}
-		/* Mobilde sosyal simgeleri menünün altına zarif bir şerit olarak açıyoruz */
 		.social-links {
-			display: flex;
 			justify-content: center;
-			gap: 0.85rem;
+			gap: 0.8rem;
 			border-top: 1px solid #f4f4f5;
 			width: 100%;
 			padding-top: 0.45rem;
 			margin-top: 0.15rem;
-		}
-		.social-links a {
-			padding: 0.2rem;
 		}
 	}
 </style>
