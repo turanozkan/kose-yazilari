@@ -10,6 +10,16 @@ const postSchema = ({ image }: { image: any }) =>
 		heroImage: image().optional(),
 	});
 
+const mitolojiSchema = ({ image }: { image: any }) =>
+	z.object({
+		title: z.string(),
+		description: z.string(),
+		pubDate: z.coerce.date(),
+		updatedDate: z.coerce.date().optional(),
+		heroImage: image().optional(),
+		mitolojiTuru: z.enum(['Sümer', 'Yunan', 'Hitit', 'İskandinav', 'Hint', 'Türk', 'Mısır', 'Genel']).optional(),
+	});
+
 const blog = defineCollection({
 	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
 	schema: postSchema,
@@ -40,6 +50,11 @@ const iliskiler = defineCollection({
 	schema: postSchema,
 });
 
+const mitoloji = defineCollection({
+	loader: glob({ base: './src/content/mitoloji', pattern: '**/*.{md,mdx}' }),
+	schema: mitolojiSchema,
+});
+
 export const collections = {
 	blog,
 	gezi,
@@ -47,4 +62,5 @@ export const collections = {
 	rehber,
 	okuryazarlik,
 	iliskiler,
+	mitoloji,
 };
