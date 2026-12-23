@@ -2,6 +2,7 @@
 title: 'Anayasa Masada, Sofra Boş: 3Y’ye Ne Oldu?'
 description: 'Sivil anayasa tartışmaları gündemdeyken 2027 asgari ücreti, emekli ikramiyelerinin alım gücü, bireysel borçluluk tablosu ve 2002’de verilen 3Y sözünün güncel bilançosu.'
 pubDate: 'Dec 24 2026'
+heroImage: '../../assets/anayasa-sofra-kapak.jpg'
 ---
 
 Cumhurbaşkanı Recep Tayyip Erdoğan, Kanun-i Esasi’nin 150’nci yılında yeniden “Sivil Anayasa” dedi. Türkiye’nin demokratik, özgürlükçü, çağdaş bir anayasaya elbette gereksinimi var, ama milyonların bu sabah uyandığı soru, anayasanın kaç maddeden oluşacağı değil, ay sonunun nasıl getirileceğidir.
